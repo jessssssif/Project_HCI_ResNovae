@@ -194,7 +194,7 @@
             /* Sezioni */
             .sezione-chiara { background: var(--sfondo); }
             .sezione-bianca { background: var(--bianco); }
-            .lead { font-size: 1.15rem; color: var(--testo); }
+            .lead { font-size: 1.15rem; font-weight: 400; color: var(--testo); }
             .evidenza {
                 background: var(--acqua-chiaro); color: var(--acqua-scuro); font-weight: 600;
                 border-radius: 6px; padding: 0.05rem .35rem;
@@ -395,8 +395,8 @@
                         <div class="kicker">Il contesto</div>
                         <h2 class="titolo-sezione">Da dove partiamo</h2>
                         <p class="lead">Oggi molti di noi usano l'intelligenza artificiale anche per esplorare la propria sfera intima, esprimere ciò che provano o trovare conforto.</p>
-                        <p>M(AI) Muse parte da questa realtà per rispondere a una domanda: <span class="evidenza">come promuovere un rapporto equilibrato con l'AI e offrire gli strumenti per capire quando il bisogno di rassicurazione prende il sopravvento?</span></p>
-                        <p class="mb-0 text-secondary">Dalla ricerca sono emerse tre esigenze, da cui abbiamo ricavato i tre task principali:</p>
+                        <p class="lead">M(AI) Muse parte da questa realtà per rispondere a una domanda: <span class="evidenza">come promuovere un rapporto equilibrato con l'AI e offrire gli strumenti per capire quando il bisogno di rassicurazione prende il sopravvento?</span></p>
+                        <p class="lead mb-0">Dalla ricerca sono emerse tre esigenze, da cui abbiamo ricavato i tre task principali:</p>
                     </div>
                     <div class="col-lg-7">
                         <div class="row g-3">
@@ -543,7 +543,7 @@
             // Nebbia: si dirada da sola 3 secondi dopo l'apertura della pagina
             setTimeout(function () {
                 document.getElementById('valore').classList.add('svelata');
-            }, 3000);
+            }, 1500);
         </script>
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
         <script src="js/scripts.js"></script>
