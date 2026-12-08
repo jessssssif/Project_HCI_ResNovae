@@ -124,7 +124,7 @@
             @keyframes deriva { from { translate: -14px 2px; } to { translate: 14px -4px; } }
 
             .mare {
-                position: relative; flex-shrink: 0; height: 36vh; min-height: 220px;
+                position: relative; flex-shrink: 0; height: 20vh; min-height: 150px;
                 background: linear-gradient(180deg, #a9cdc9 0%, #7fb3ad 35%, #4f9690 75%, #3e8a87 100%);
             }
             .mare::before { /* orizzonte sfumato */
@@ -171,14 +171,21 @@
             .hero-contenuto > :nth-child(2) { animation-delay: .1s; }
             .hero-contenuto > :nth-child(3) { animation-delay: .25s; }
             .hero-contenuto > :nth-child(4) { animation-delay: .4s; }
-            .btn-inizia {
-                position: absolute; left: 50%; bottom: 2.5rem; transform: translateX(-50%); z-index: 3;
-                background: var(--bianco); color: var(--acqua-scuro);
-                font-weight: 700; padding: .8rem 2.6rem; border-radius: 999px; text-decoration: none;
-                box-shadow: 0 6px 18px rgba(30, 41, 40, 0.12);
-                transition: transform .15s ease;
+            /* Pulsanti sul mare */
+            .hero-azioni {
+                position: absolute; left: 0; right: 0; bottom: 2rem; z-index: 3;
+                display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; padding: 0 1rem;
             }
-            .btn-inizia:hover { color: var(--acqua-scuro); transform: translateX(-50%) translateY(-2px); }
+            .btn-hero {
+                font-weight: 700; padding: .8rem 2.2rem; border-radius: 999px; text-decoration: none;
+                border: 2px solid var(--bianco);
+                transition: transform .15s ease, background .15s ease, color .15s ease;
+            }
+            .btn-hero:hover { transform: translateY(-2px); }
+            .btn-inizia { background: var(--bianco); color: var(--acqua-scuro); box-shadow: 0 6px 18px rgba(30, 41, 40, 0.12); }
+            .btn-inizia:hover { color: var(--acqua-scuro); }
+            .btn-prova { background: transparent; color: var(--bianco); }
+            .btn-prova:hover { background: var(--bianco); color: var(--acqua-scuro); }
             @media (prefers-reduced-motion: reduce) {
                 .onda, .onde svg, .mare::after, .hero-contenuto > *, .banco { animation: none; }
                 .valore-testo, .banco { transition-duration: .4s; }
@@ -191,6 +198,7 @@
             .evidenza {
                 background: var(--acqua-chiaro); color: var(--acqua-scuro); font-weight: 600;
                 border-radius: 6px; padding: 0.05rem .35rem;
+                -webkit-box-decoration-break: clone; box-decoration-break: clone;
             }
 
             /* Schede in stile app (azzurro / salvia) */
@@ -217,6 +225,26 @@
             .progetto-box .kicker { color: #cfe6e3; }
             .progetto-box .lead { color: rgba(255, 255, 255, 0.95); }
             .progetto-box .evidenza { background: rgba(255, 255, 255, 0.18); color: #fff; }
+            .progetto-logo {
+                width: clamp(170px, 22vw, 240px); aspect-ratio: 1; border-radius: 50%;
+                background: var(--sfondo);
+                box-shadow: 0 0 0 10px rgba(255, 255, 255, 0.12), 0 12px 30px rgba(20, 60, 58, 0.25);
+                display: flex; align-items: center; justify-content: center;
+            }
+            .progetto-logo img { width: 62%; height: auto; }
+            /* Il logo galleggia piano, come sull'acqua; l'ombra respira insieme */
+            .progetto-logo { animation: galleggia 6s ease-in-out infinite; }
+            .progetto-logo img { animation: oscilla 6s ease-in-out infinite; }
+            @keyframes galleggia {
+                0%, 100% { transform: translateY(0);
+                           box-shadow: 0 0 0 10px rgba(255, 255, 255, 0.12), 0 12px 30px rgba(20, 60, 58, 0.25); }
+                50%      { transform: translateY(-14px);
+                           box-shadow: 0 0 0 14px rgba(255, 255, 255, 0.08), 0 26px 40px rgba(20, 60, 58, 0.18); }
+            }
+            @keyframes oscilla { 0%, 100% { rotate: -2deg; } 50% { rotate: 2deg; } }
+            @media (prefers-reduced-motion: reduce) {
+                .progetto-logo, .progetto-logo img { animation: none; }
+            }
 
             /* Percorso in stile chat */
             .chat-timeline { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 1.75rem; }
@@ -258,7 +286,8 @@
             .step.right .btn-pill:hover { background: var(--acqua-chiaro); color: var(--acqua-scuro); }
 
             .typing { display: flex; gap: 6px; padding: 1.1rem 1.35rem; }
-            .typing span { width: 8px; height: 8px; border-radius: 50%; background: #fff; animation: blink 1.2s infinite; }
+            .typing span { width: 8px; height: 8px; border-radius: 50%; background: var(--acqua); animation: blink 1.2s infinite; }
+            .step.right .typing span { background: #fff; }
             .typing span:nth-child(2) { animation-delay: .2s; }
             .typing span:nth-child(3) { animation-delay: .4s; }
             @keyframes blink { 0%, 80%, 100% { opacity: .35; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-4px); } }
@@ -353,7 +382,10 @@
                 <span class="onda" style="top:22%; left:70%; width:8%"></span>
             </div>
 
-            <a class="btn-inizia" href="#dominio">Inizia</a>
+            <div class="hero-azioni">
+                <a class="btn-hero btn-inizia" href="#dominio">Scopri il nostro percorso</a>
+                <a class="btn-hero btn-prova" href="https://www.figma.com/proto/USJuWbyVFOBgAFQ52IIA3K/C4.2-M-AI--Muse-%E2%80%93-Wireframes-App?node-id=8617-3706&p=f&t=rpECIkyQCERPnowN-1&scaling=min-zoom&content-scaling=fixed&page-id=8617%3A3606&starting-point-node-id=8617%3A3706&show-proto-sidebar=1" target="_blank" rel="noopener">Prova il prototipo →</a>
+            </div>
         </header>
 
         <section class="py-5 sezione-chiara" id="dominio">
@@ -361,31 +393,32 @@
                 <div class="row gy-4 align-items-start">
                     <div class="col-lg-5">
                         <div class="kicker">Il contesto</div>
-                        <h2 class="titolo-sezione">Dominio di interesse</h2>
-                        <p class="lead">La crescente diffusione dell'AI trasforma diversi ambiti della vita quotidiana di un individuo, dalla sfera lavorativa a quella più personale, e di conseguenza anche il benessere psicologico.</p>
-                        <p class="mb-0 text-secondary">Con questa ricerca vorremmo comprendere:</p>
+                        <h2 class="titolo-sezione">Da dove partiamo</h2>
+                        <p class="lead">Oggi molti di noi usano l'intelligenza artificiale anche per esplorare la propria sfera intima, esprimere ciò che provano o trovare conforto.</p>
+                        <p>M(AI) Muse parte da questa realtà per rispondere a una domanda: <span class="evidenza">come promuovere un rapporto equilibrato con l'AI e offrire gli strumenti per capire quando il bisogno di rassicurazione prende il sopravvento?</span></p>
+                        <p class="mb-0 text-secondary">Dalla ricerca sono emerse tre esigenze, da cui abbiamo ricavato i tre task principali:</p>
                     </div>
                     <div class="col-lg-7">
                         <div class="row g-3">
                             <div class="col-md-6">
                                 <div class="scheda">
                                     <div class="icona"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div>
-                                    <h3>Comunicazione</h3>
-                                    <p>Come l'AI sta cambiando la comunicazione.</p>
+                                    <h3>1 · Raccontarsi</h3>
+                                    <p>Poter raccontare ciò che si sta vivendo anche quando nessuno è disponibile ad ascoltare, notando quando e perché si cerca rassicurazione nell'AI.</p>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="scheda salvia">
-                                    <div class="icona"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div>
-                                    <h3>Benessere psicologico</h3>
-                                    <p>Le opportunità che l'AI può offrire nell'ambito del benessere psicologico di un individuo.</p>
+                                    <div class="icona"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.4-6-11a6 6 0 0 1 12 0c0 5.6-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg></div>
+                                    <h3>2 · Orientarsi</h3>
+                                    <p>Orientarsi tra i servizi psicologici del territorio, anche quando costi, requisiti e modalità di accesso sono difficili da trovare.</p>
                                 </div>
                             </div>
                             <div class="col-12">
                                 <div class="scheda">
-                                    <div class="icona"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg></div>
-                                    <h3>Rischi e vantaggi</h3>
-                                    <p>I rischi e i vantaggi da tenere in considerazione.</p>
+                                    <div class="icona"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+                                    <h3>3 · Essere consapevoli</h3>
+                                    <p>Rendersi conto del proprio utilizzo dell'AI, con un'autoriflessione guidata sui temi affrontati e su come è avvenuto l'uso.</p>
                                 </div>
                             </div>
                         </div>
@@ -397,16 +430,21 @@
         <section class="py-5 sezione-bianca" id="progetto">
             <div class="container my-4">
                 <div class="progetto-box">
-                    <div class="row">
-                        <div class="col-lg-9">
+                    <div class="row align-items-center gy-4">
+                        <div class="col-lg-8">
                             <div class="kicker">Il nostro progetto</div>
                             <h2 class="titolo-sezione">Cos'è M(AI) Muse</h2>
-                            <p class="lead mb-0">M(AI) Muse mira a promuovere un <span class="evidenza">uso consapevole</span> dell'AI nella sfera personale: offre uno spazio per esprimersi e riflettere, riduce la ricerca continua di rassicurazioni e facilita l'accesso al supporto psicologico, <span class="evidenza">valorizzando il confronto umano</span>.</p>
+                            <p class="lead">M(AI) Muse è un'app che accompagna la persona in tre attività: <span class="evidenza">esprimere ciò che prova</span>, preparare un primo contatto con un servizio psicologico e riflettere sulle proprie abitudini d'uso dell'AI.</p>
+                            <p class="lead mb-0">In tutte e tre l'obiettivo è lasciare all'utente il controllo su cosa condividere e come proseguire, offrirgli il tempo di ripensare a ciò che ha condiviso e rendere più semplice chiedere aiuto a un professionista, <span class="evidenza">valorizzando il confronto umano</span>.</p>
+                        </div>
+                        <div class="col-lg-4 d-flex justify-content-center">
+                            <div class="progetto-logo"><img src="assets/app-logo.png" alt="Logo di M(AI) Muse" /></div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
+
 
         <section class="py-5 sezione-chiara" id="consegne">
             <div class="container my-4">
@@ -452,7 +490,21 @@
 
                     <div class="step right">
                         <div class="step-num">04</div>
-                        <div class="bubble typing" role="img" aria-label="Fase 4 in arrivo">
+                        <div class="bubble">
+                            <div class="fase">Fase 4</div>
+                            <h3>Prototipo e valutazione euristica</h3>
+                            <p>Sviluppiamo il prototipo dell'app con le schermate Home, Servizi, Riflessione e Profilo, e prepariamo le indicazioni per guidare la valutazione euristica.</p>
+                            <div class="d-flex flex-wrap gap-2">
+                                <a class="btn-pill" href="https://canva.link/e8qs5dqkwbjukmd" target="_blank" rel="noopener">Presentazione →</a>
+                                <a class="btn-pill" href="https://www.figma.com/proto/USJuWbyVFOBgAFQ52IIA3K/C4.2-M-AI--Muse-%E2%80%93-Wireframes-App?node-id=8617-3706&p=f&t=rpECIkyQCERPnowN-1&scaling=min-zoom&content-scaling=fixed&page-id=8617%3A3606&starting-point-node-id=8617%3A3706&show-proto-sidebar=1" target="_blank" rel="noopener">Prototipo · App →</a>
+                                <a class="btn-pill" href="C4/indicazioni%20valutazione%20euristica.pdf" target="_blank" rel="noopener">Indicazioni euristica (PDF) →</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step left">
+                        <div class="step-num">05</div>
+                        <div class="bubble typing" role="img" aria-label="Fase 5 in arrivo">
                             <span></span><span></span><span></span>
                         </div>
                     </div>
